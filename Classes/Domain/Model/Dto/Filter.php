@@ -35,12 +35,24 @@ use TYPO3\CMS\Extbase\Persistence\QueryInterface;
  * @license GPL-2.0-or-later
  *
  * @phpstan-type FilterSettings array{
+ *     recruitingCategoryInclude?: string,
+ *     recruitingCategoryExclude?: string,
  *     subcompanyInclude?: string,
  *     subcompanyExclude?: string,
  * }
  */
 class Filter
 {
+    /**
+     * @var list<string>
+     */
+    protected array $recruitingCategoryInclude;
+
+    /**
+     * @var list<string>
+     */
+    protected array $recruitingCategoryExclude;
+
     /**
      * @var list<string>
      */
@@ -53,6 +65,8 @@ class Filter
 
     final protected function __construct()
     {
+        $this->recruitingCategoryInclude = [];
+        $this->recruitingCategoryExclude = [];
         $this->subcompanyInclude = [];
         $this->subcompanyExclude = [];
     }
@@ -63,6 +77,8 @@ class Filter
     public static function fromArray(array $settings): static
     {
         $filter = new static();
+        $filter->recruitingCategoryInclude = GeneralUtility::trimExplode(',', $settings['recruitingCategoryInclude'] ?? '', true);
+        $filter->recruitingCategoryExclude = GeneralUtility::trimExplode(',', $settings['recruitingCategoryExclude'] ?? '', true);
         $filter->subcompanyInclude = GeneralUtility::trimExplode(',', $settings['subcompanyInclude'] ?? '', true);
         $filter->subcompanyExclude = GeneralUtility::trimExplode(',', $settings['subcompanyExclude'] ?? '', true);
 
@@ -75,6 +91,16 @@ class Filter
     public function buildConstraint(QueryInterface $query): ?ConstraintInterface
     {
         $constraints = [];
+
+        if ($this->recruitingCategoryInclude !== []) {
+            $constraints[] = $query->in('recruiting_category', $this->recruitingCategoryInclude);
+        }
+
+        if ($this->recruitingCategoryExclude !== []) {
+            $constraints[] = $query->logicalNot(
+                $query->in('recruiting_category', $this->recruitingCategoryExclude),
+            );
+        }
 
         if ($this->subcompanyInclude !== []) {
             $constraints[] = $query->in('subcompany', $this->subcompanyInclude);
@@ -92,6 +118,40 @@ class Filter
         }
 
         return $query->logicalAnd(...$constraints);
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getRecruitingCategoryInclude(): array
+    {
+        return $this->recruitingCategoryInclude;
+    }
+
+    /**
+     * @param list<string> $recruitingCategoryInclude
+     */
+    public function setRecruitingCategoryInclude(array $recruitingCategoryInclude): static
+    {
+        $this->recruitingCategoryInclude = $recruitingCategoryInclude;
+        return $this;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getRecruitingCategoryExclude(): array
+    {
+        return $this->recruitingCategoryExclude;
+    }
+
+    /**
+     * @param list<string> $recruitingCategoryExclude
+     */
+    public function setRecruitingCategoryExclude(array $recruitingCategoryExclude): static
+    {
+        $this->recruitingCategoryExclude = $recruitingCategoryExclude;
+        return $this;
     }
 
     /**

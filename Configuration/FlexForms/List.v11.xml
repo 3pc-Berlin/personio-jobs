@@ -97,6 +97,26 @@
                             </config>
                         </TCEforms>
                     </settings.filter.subcompanyExclude>
+                    <settings.filter.recruitingCategoryInclude>
+                        <TCEforms>
+                            <label>LLL:EXT:personio_jobs/Resources/Private/Language/locallang_be.xlf:flexforms.list.settings.filter.recruitingCategoryInclude</label>
+                            <description>LLL:EXT:personio_jobs/Resources/Private/Language/locallang_be.xlf:flexforms.list.settings.filter.recruitingCategoryInclude.description</description>
+                            <config>
+                                <type>input</type>
+                                <eval>trim</eval>
+                            </config>
+                        </TCEforms>
+                    </settings.filter.recruitingCategoryInclude>
+                    <settings.filter.recruitingCategoryExclude>
+                        <TCEforms>
+                            <label>LLL:EXT:personio_jobs/Resources/Private/Language/locallang_be.xlf:flexforms.list.settings.filter.recruitingCategoryExclude</label>
+                            <description>LLL:EXT:personio_jobs/Resources/Private/Language/locallang_be.xlf:flexforms.list.settings.filter.recruitingCategoryExclude.description</description>
+                            <config>
+                                <type>input</type>
+                                <eval>trim</eval>
+                            </config>
+                        </TCEforms>
+                    </settings.filter.recruitingCategoryExclude>
                 </el>
             </ROOT>
         </filter>

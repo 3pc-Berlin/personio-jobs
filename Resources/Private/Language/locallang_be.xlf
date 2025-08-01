@@ -51,6 +51,18 @@
 			<trans-unit id="flexforms.list.settings.sortingDirection.desc">
 				<source>descending</source>
 			</trans-unit>
+			<trans-unit id="flexforms.list.settings.filter.recruitingCategoryInclude">
+				<source>Recruiting category (include)</source>
+			</trans-unit>
+			<trans-unit id="flexforms.list.settings.filter.recruitingCategoryInclude.description">
+				<source>Multiple values can be separated by comma.</source>
+			</trans-unit>
+			<trans-unit id="flexforms.list.settings.filter.recruitingCategoryExclude">
+				<source>Recruiting category (exclude)</source>
+			</trans-unit>
+			<trans-unit id="flexforms.list.settings.filter.recruitingCategoryExclude.description">
+				<source>Multiple values can be separated by comma.</source>
+			</trans-unit>
 			<trans-unit id="flexforms.list.settings.filter.subcompanyInclude">
 				<source>Subcompany (include)</source>
 			</trans-unit>
